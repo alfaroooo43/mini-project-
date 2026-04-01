@@ -1,17 +1,22 @@
 <?php
-require_once "Ewallet.php";
+require_once 'Pembayaran.php';
+require_once 'cetak.php';
 
-class QRIS extends Ewallet {
-
+class QRIS extends Pembayaran implements Cetak {
     public function prosesPembayaran() {
         if ($this->validasi()) {
-            return "QRIS (via E-Wallet) Rp " . $this->jumlah . " berhasil";
+            return "Metode QRIS berhasil dipilih.";
         }
         return "Jumlah tidak valid";
     }
 
     public function cetakStruk() {
-        return "Struk QRIS: Rp " . $this->jumlah;
+        $rincian = $this->hitungTotal();
+        return "<b>[ STRUK QRIS ]</b><br>
+                Harga Awal : Rp " . number_format($rincian['harga_awal'], 0, ',', '.') . "<br>
+                Diskon 10% : - Rp " . number_format($rincian['diskon'], 0, ',', '.') . "<br>
+                Pajak 11% : + Rp " . number_format($rincian['pajak'], 0, ',', '.') . "<br>
+                <b>Total Bayar: Rp " . number_format($rincian['total_akhir'], 0, ',', '.') . "</b>";
     }
 }
 ?>

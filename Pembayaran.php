@@ -11,5 +11,18 @@ abstract class Pembayaran {
     public function validasi() {
         return $this->jumlah > 0;
     }
+
+    public function hitungTotal() {
+        $diskon = $this->jumlah * 0.10;
+        $pajak = $this->jumlah * 0.11;
+        $total_akhir = ($this->jumlah - $diskon) + $pajak;
+
+        return [
+            'harga_awal' => $this->jumlah,
+            'diskon' => $diskon,
+            'pajak' => $pajak,
+            'total_akhir' => $total_akhir
+        ];
+    }
 }
 ?>
