@@ -13,7 +13,6 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            /* PERUBAHAN DISINI: Background gradasi Hijau Army & Biru Gelap */
             background: linear-gradient(135deg, #0B1D2E, #1F3B4D, #4A5D23, #2B3A1A);
             background-size: 400% 400%;
             animation: gradientBG 15s ease infinite;
@@ -23,27 +22,32 @@
             min-height: 100vh;
             margin: 0;
             color: #fff;
+            padding: 20px; /* Tambahan padding agar saat layar kecil tidak mentok */
         }
 
-        /* Animasi Background Bergerak */
         @keyframes gradientBG {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
 
-        /* EFEK GLASSMORPHISM UTAMA */
         .card {
-            background: rgba(255, 255, 255, 0.1); /* Transparan */
-            backdrop-filter: blur(15px); /* Efek Blur Kaca */
-            -webkit-backdrop-filter: blur(15px); /* Support Safari */
-            border: 1px solid rgba(255, 255, 255, 0.2); /* Pantulan pinggiran kaca dikurangi sedikit agar elegan */
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5); /* Bayangan dihitamkan sedikit karena background gelap */
+            background: rgba(255, 255, 255, 0.1); 
+            backdrop-filter: blur(15px); 
+            -webkit-backdrop-filter: blur(15px); 
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5); 
             width: 100%;
             max-width: 450px;
             padding: 40px 30px;
             border-radius: 20px;
+            max-height: 95vh;
+            overflow-y: auto; /* Agar form bisa di-scroll jika riwayat panjang */
         }
+
+        /* Styling Scrollbar pada Card */
+        .card::-webkit-scrollbar { width: 6px; }
+        .card::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 10px; }
 
         h2 { 
             text-align: center; 
@@ -61,12 +65,11 @@
             font-weight: 300;
         }
 
-        /* Form Input efek Glass */
         input, select {
             width: 100%; 
             padding: 15px; 
             margin-bottom: 25px;
-            background: rgba(255, 255, 255, 0.05); /* Sedikit transparan */
+            background: rgba(255, 255, 255, 0.05); 
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 10px; 
             font-size: 15px;
@@ -75,10 +78,7 @@
             outline: none;
         }
 
-        /* Mengubah warna teks placeholder */
-        input::placeholder {
-            color: rgba(255, 255, 255, 0.5);
-        }
+        input::placeholder { color: rgba(255, 255, 255, 0.5); }
 
         input:focus, select:focus {
             background: rgba(255, 255, 255, 0.15);
@@ -86,16 +86,11 @@
             box-shadow: 0 0 10px rgba(255,255,255,0.1);
         }
 
-        /* Dropdown options agar bisa dibaca */
-        option {
-            background-color: #1F3B4D; /* Disamakan dengan tone warna gelap */
-            color: white;
-        }
+        option { background-color: #1F3B4D; color: white; }
 
-        /* Tombol efek Glass menyala */
         button {
             width: 100%; 
-            background: rgba(255, 255, 255, 0.15); /* Dibuat sedikit lebih transparan */
+            background: rgba(255, 255, 255, 0.15); 
             color: white;
             padding: 15px; 
             border: 1px solid rgba(255, 255, 255, 0.3);
@@ -115,12 +110,11 @@
             box-shadow: 0 6px 20px rgba(0,0,0,0.3);
         }
 
-        /* Kotak Hasil efek Glass */
         .hasil-container {
             display: none;
             margin-top: 30px; 
             padding: 20px; 
-            background: rgba(0, 0, 0, 0.3); /* Dibuat sedikit lebih gelap */
+            background: rgba(0, 0, 0, 0.3); 
             border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 12px; 
             line-height: 1.6;
@@ -130,19 +124,55 @@
             animation: fadeIn 0.5s ease forwards;
         }
 
-        .hasil-container.tampil {
-            display: block;
+        .hasil-container.tampil { display: block; }
+        .hasil-container hr { border: 0; border-top: 1px solid rgba(255, 255, 255, 0.2); margin: 15px 0; }
+        .hasil-container b { font-weight: 600; color: #A3C96A; }
+
+        /* ================= BAGIAN RIWAYAT ================= */
+        .riwayat-wrapper {
+            margin-top: 30px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.3);
+            padding-top: 20px;
+            display: none; /* Awalnya disembunyikan jika kosong */
         }
 
-        .hasil-container hr { 
-            border: 0; 
-            border-top: 1px solid rgba(255, 255, 255, 0.2); 
-            margin: 15px 0; 
-        }
-
-        .hasil-container b {
+        .riwayat-wrapper h3 {
+            font-size: 16px;
+            text-align: center;
             font-weight: 600;
-            color: #A3C96A; /* Warna hijau army muda / pistachio untuk teks total bayar agar kontras */
+            margin-bottom: 15px;
+            color: #A3C96A;
+        }
+
+        .list-riwayat {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .item-riwayat {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        .item-riwayat b { color: #A3C96A; }
+        .item-riwayat hr { border: 0; border-top: 1px solid rgba(255, 255, 255, 0.15); margin: 10px 0; }
+
+        .btn-hapus {
+            background: rgba(220, 53, 69, 0.3); /* Warna merah transparan */
+            border-color: rgba(220, 53, 69, 0.5);
+            font-size: 14px;
+            padding: 10px;
+        }
+
+        .btn-hapus:hover {
+            background: rgba(220, 53, 69, 0.5);
         }
 
         @keyframes fadeIn {
@@ -173,10 +203,44 @@
         </form>
 
         <div id="tempatHasil" class="hasil-container"></div>
+
+        <div id="riwayatWrapper" class="riwayat-wrapper">
+            <h3>Riwayat Transaksi</h3>
+            <div id="listRiwayat" class="list-riwayat">
+                </div>
+            <button id="btnHapusRiwayat" class="btn-hapus">Hapus Riwayat</button>
+        </div>
     </div>
 
     <script>
-        // Logika pengiriman data menggunakan Fetch API (Tanpa Reload)
+        // Fungsi untuk mengambil dan menampilkan riwayat dari Local Storage
+        function renderRiwayat() {
+            // Ambil data dari localStorage, jika kosong jadikan array kosong []
+            let dataRiwayat = JSON.parse(localStorage.getItem('riwayatKasir')) || [];
+            const listRiwayat = document.getElementById('listRiwayat');
+            const riwayatWrapper = document.getElementById('riwayatWrapper');
+
+            // Kosongkan container sebelum diisi ulang
+            listRiwayat.innerHTML = '';
+
+            if (dataRiwayat.length > 0) {
+                riwayatWrapper.style.display = 'block'; // Tampilkan bagian riwayat
+                
+                // Looping data riwayat untuk dibuatkan elemen HTML
+                dataRiwayat.forEach(item => {
+                    let divItem = document.createElement('div');
+                    divItem.className = 'item-riwayat';
+                    divItem.innerHTML = item;
+                    listRiwayat.appendChild(divItem);
+                });
+            } else {
+                riwayatWrapper.style.display = 'none'; // Sembunyikan jika kosong
+            }
+        }
+
+        // Panggil renderRiwayat saat halaman pertama kali dimuat
+        renderRiwayat();
+
         document.getElementById('formPembayaran').addEventListener('submit', function(e) {
             e.preventDefault();
             
@@ -185,29 +249,32 @@
             const tempatHasil = document.getElementById('tempatHasil');
             const btnProses = document.getElementById('btnProses');
 
-            // Ganti teks tombol saat loading
             btnProses.textContent = "Memproses...";
 
             const formData = new FormData();
             formData.append('jumlah', jumlah);
             formData.append('metode', metode);
 
-            // Mengirim ke file proses.php
             fetch('proses.php', {
                 method: 'POST',
                 body: formData
             })
             .then(response => response.text())
             .then(data => {
-                // Menampilkan hasil
+                // 1. Tampilkan di Kotak Hasil Atas
                 tempatHasil.innerHTML = data;
-                
-                // Menghapus kelas 'tampil' lalu menambahkannya lagi untuk trigger animasi
                 tempatHasil.classList.remove('tampil');
-                void tempatHasil.offsetWidth; // trigger reflow
+                void tempatHasil.offsetWidth;
                 tempatHasil.classList.add('tampil');
                 
-                // Kembalikan teks tombol
+                // 2. Simpan ke Local Storage
+                let dataRiwayat = JSON.parse(localStorage.getItem('riwayatKasir')) || [];
+                dataRiwayat.unshift(data); // Tambahkan data baru di urutan paling atas (unshift)
+                localStorage.setItem('riwayatKasir', JSON.stringify(dataRiwayat));
+                
+                // 3. Update tampilan riwayat di bawah
+                renderRiwayat();
+
                 btnProses.textContent = "Proses Transaksi";
             })
             .catch(error => {
@@ -215,6 +282,17 @@
                 tempatHasil.classList.add('tampil');
                 btnProses.textContent = "Proses Transaksi";
             });
+        });
+
+        // Event listener untuk tombol Hapus Riwayat
+        document.getElementById('btnHapusRiwayat').addEventListener('click', function() {
+            if (confirm('Yakin ingin menghapus semua riwayat transaksi?')) {
+                localStorage.removeItem('riwayatKasir'); // Hapus dari memori browser
+                renderRiwayat(); // Refresh tampilan riwayat
+                
+                // Sembunyikan juga kotak hasil terakhir jika ada
+                document.getElementById('tempatHasil').classList.remove('tampil');
+            }
         });
     </script>
 </body>
